@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/images/mrking-favicon.svg?v=3">
+    <link rel="shortcut icon" type="image/png" href="/images/Logo%20Mrking.png?v=3">
+    <title>Mr King | Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <img src="/images/Logo%20Mrking.png" alt="">
+            <button class="sidebar-collapse-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+        </div>
+
+
+
+<nav class="admin-navigation" aria-label="Admin navigation">
+
+    <a href="#" class="active" data-view="dashboardView" title="Dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+            <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+            <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+            <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+        </svg>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="#" data-view="productDeployment" title="Product Deploy &amp; Manage">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Product Deploy &amp; Manage</span>
+    </a>
+
+    <a href="#" data-view="accountingManagement" title="Accounting">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v14H4zM8 9h8M8 13h3M15 13h1M8 16h8"/>
+        </svg>
+        <span>Accounting</span>
+    </a>
+
+    <a href="#" data-view="aboutManagement" title="Customize">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/>
+            <circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>
+        </svg>
+        <span>Customize</span>
+    </a>
+
+</nav>
+
+       <a href="/logout" class="admin-logout" title="Logout">
+           <svg viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+           </svg>
+           <span>Logout</span>
+       </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+        <header class="admin-topbar" id="dashboard">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your products and B2B enquiries.</p>
+            </div>
+
+            <div class="admin-user">
+                <span class="admin-user-icon">A</span>
+                <span>Admin</span>
+            </div>
+        </header>
+
+
+<section id="dashboardView" class="admin-view is-active">
+    <div class="admin-welcome">
+        <h2>Welcome to Mr King</h2>
+        <p>Review and respond to wholesale enquiries from your dashboard.</p>
+    </div>
+    <section class="card dashboard-enquiries" aria-labelledby="dashboardEnquiriesTitle">
+        <div class="dashboard-enquiries-heading">
+            <div><h2 id="dashboardEnquiriesTitle">B2B Enquiries</h2><p>Recent requests from business customers.</p></div>
+            <button type="button" onclick="loadEnquiries()">Refresh enquiries</button>
+        </div>
+        <div id="adminEnquiryList" aria-live="polite">Loading enquiries...</div>
+    </section>
+</section>
+
+
+
+<section id="productDeployment" class="admin-view product-deployment-view">
+    <div class="product-deployment-tabs" role="tablist" aria-label="Product deploy and manage sections">
+        <button type="button" role="tab" aria-selected="true" class="is-active" data-product-panel="manage">Manage products</button>
+        <button type="button" role="tab" aria-selected="false" data-product-panel="add">Add product</button>
+        <button type="button" role="tab" aria-selected="false" class="has-icon" data-product-panel="priceTags">
+            <svg class="product-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 13 20 3 10V4h6l11 9Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+            <span>Price tags</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-product-panel="reviews">Customer reviews</button>
+    </div>
+
+        <form class="product-form card deployment-panel" id="productForm" data-deployment-panel="add" method="POST" action="/api/products" hidden>
+    <h2>Add New Mattress</h2>
+
+    <fieldset class="admin-form-section">
+        <legend>Product basics</legend>
+    <label>Product Name</label>
+    <input type="text" name = "name" placeholder="Enter mattress name">
+
+    <label>SKU / Product code</label>
+    <input type="text" name="sku" placeholder="Example: MK-FOAM-001" autocomplete="off" required>
+
+    <label>Size</label>
+    <input type="text" name = "size" placeholder="Example: 72 x 36 inches">
+
+    <label>Thickness</label>
+    <input type="text" name ="thickness" placeholder="Example: 4 inches">
+
+    <label>Mattress Type</label>
+    <select name="mattress_type" required>
+        <option value="">Select type</option>
+        <option value="Full Foam">Full Foam</option>
+        <option value="Coir &amp; Foam">Coir &amp; Foam</option>
+        <option value="Latex">Latex</option>
+        <option value="Smart Grid">Smart Grid</option>
+    </select>
+
+    <label>Softness Level</label>
+    <select name="softness" required>
+        <option value="">Select softness</option>
+        <option value="Firm">Firm</option>
+        <option value="Medium">Medium</option>
+        <option value="Soft">Soft</option>
+        <option value="Extra Soft">Extra Soft</option>
+    </select>
+    </fieldset>
+
+    <fieldset class="admin-form-section">
+        <legend>Pricing and offers</legend>
+    <label>Wholesale Price (₹)</label>
+    <input type="number" name ="wholesale_price"placeholder="Enter price">
+
+    <label>Retail Price (₹)</label>
+    <input
+            type="number"
+            name="retail_price"
+            placeholder="Enter retail price"
+            min="0"
+            step="0.01"
+            required
+    >
+
+    <label>Original Price / MRP (₹) <small>(optional, for showing a discount)</small></label>
+    <input type="number" name="compare_at_price" min="0" step="0.01" placeholder="Enter original price">
+
+    <label>Offer Note <small>(optional)</small></label>
+    <input type="text" name="offer_note" placeholder="Example: Festive offer available">
+    </fieldset>
+
+    <fieldset class="admin-form-section">
+        <legend>Customer-facing details</legend>
+    <label>Product Description</label>
+    <textarea name = "description" placeholder="Enter product details"></textarea>
+
+    <label>Short Product Line</label>
+    <input type="text" name="subtitle" placeholder="A short benefit line shown under the product name">
+
+    <label>Warranty</label>
+    <input type="text" name="warranty" placeholder="Example: 5 years">
+
+    <label>Delivery Information</label>
+    <input type="text" name="delivery_info" placeholder="Example: Delivery in 3–7 business days">
+
+    <label>Detailed Features <small>(one per line)</small></label>
+    <textarea name="feature_list" rows="5" placeholder="Comfort layer: ...\nSupport core: ...\nCare instructions: ..."></textarea>
+    </fieldset>
+
+    <fieldset class="admin-form-section">
+        <legend>Available options</legend>
+    <label>Available Sizes <small>(one per line)</small></label>
+    <textarea name="available_sizes" rows="3" placeholder="72 x 36 inches\n72 x 48 inches\n72 x 60 inches"></textarea>
+
+    <label>Available Thicknesses <small>(one per line)</small></label>
+    <textarea name="available_thicknesses" rows="2" placeholder="4 inches\n6 inches\n8 inches"></textarea>
+
+    <label>Available Colours <small>(one per line, optional)</small></label>
+    <textarea name="available_colors" rows="2" placeholder="Navy\nIvory"></textarea>
+    </fieldset>
+
+    <fieldset class="admin-form-section">
+        <legend>Photos and publication</legend>
+    <label>Publish Product</label>
+  <select name="is_published">
+      <option value="0">Draft</option>
+      <option value="1">Published</option>
+  </select>
+
+    <label>Mattress Photo</label>
+    <input type="file" name="image" accept="image/*">
+
+    <label>Additional Gallery Photos <small>(optional, select multiple)</small></label>
+    <input type="file" name="gallery_images" accept="image/*" multiple>
+    </fieldset>
+
+    <button class="admin-form-submit" type="submit">Add Product</button>
+</form>
+
+    <section class="price-tag-builder card deployment-panel" id="priceTagBuilder" data-deployment-panel="priceTags" aria-labelledby="priceTagBuilderTitle" hidden>
+        <div class="price-tag-builder-heading">
+            <div>
+                <span class="price-tag-kicker">MR KING • PRODUCT LABEL STUDIO</span>
+                <h2 id="priceTagBuilderTitle">Generate a price tag</h2>
+                <p>Select a mattress from your catalogue to preview and print its tag.</p>
+            </div>
+            <div class="price-tag-builder-actions">
+                <button type="button" class="price-tag-settings-toggle" id="togglePriceTagSettings" aria-expanded="false" aria-controls="priceTagSettingsForm" title="Price tag settings" aria-label="Open price tag settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.14 12.94c.04-.3.06-.62.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.49.49 0 0 0-.61.22L2.64 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.08.62-.08.94s.03.64.08.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.36.3.61.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.23.08.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.02-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="price-tag-builder-grid">
+            <div class="price-tag-controls">
+                <label for="priceTagProductSource">Select mattress</label>
+                <select id="priceTagProductSource">
+                    <option value="">Select a mattress</option>
+                </select>
+
+                <span class="price-tag-control-label">Choose a square size</span>
+                <div class="price-tag-size-options" role="group" aria-label="Price tag size">
+                    <button type="button" class="is-selected" data-tag-preset="3" aria-pressed="true"><strong>Small</strong><span>3 × 3 in</span></button>
+                    <button type="button" data-tag-preset="4" aria-pressed="false"><strong>Medium</strong><span>4 × 4 in</span></button>
+                    <button type="button" data-tag-preset="5" aria-pressed="false"><strong>Large</strong><span>5 × 5 in</span></button>
+                    <button type="button" data-tag-preset="6" aria-pressed="false"><strong>Extra large</strong><span>6 × 6 in</span></button>
+                    <button type="button" data-tag-preset="custom" aria-pressed="false"><strong>Custom</strong><span>Set your size</span></button>
+                </div>
+
+                <div class="price-tag-custom-size" id="priceTagCustomSize" hidden>
+                    <label>Width (in)<input id="priceTagCustomWidth" type="number" min="1" max="12" step="0.25" value="4"></label>
+                    <label>Height (in)<input id="priceTagCustomHeight" type="number" min="1" max="12" step="0.25" value="4"></label>
+                </div>
+                <div class="price-tag-extra-fields">
+                    <label for="priceTagManufactureDate">Manufacturing date</label>
+                    <input id="priceTagManufactureDate" type="date">
+                    <label for="priceTagCopies">Number of tags</label>
+                    <input id="priceTagCopies" type="number" min="1" max="24" value="1">
+                </div>
+                <button type="button" class="price-tag-print-button" id="printPriceTag">Print / Save as PDF</button>
+                <p class="price-tag-status" id="priceTagStatus" role="status" aria-live="polite"></p>
+            </div>
+            <div class="price-tag-preview-wrap" aria-label="Price tag preview">
+                <div class="price-tag-preview" id="priceTagPreview"></div>
+            </div>
+        </div>
+        <form class="price-tag-settings-form" id="priceTagSettingsForm" hidden>
+            <div class="price-tag-settings-heading">
+                <span class="price-tag-kicker">PRODUCT &amp; DEPLOY · PRICE TAGS</span>
+                <h2>Price tag settings</h2>
+                <p>Set the brand details, color, and product information shown on each printed tag.</p>
+            </div>
+            <div class="price-tag-settings-fields">
+                <label>Brand line<input name="brand_line" maxlength="140" placeholder="Comfort made for everyday"></label>
+                <label>Manufacturer / marketed by<input name="manufacturer" maxlength="140" placeholder="Mr King Mattresses"></label>
+                <label>Customer care / contact<input name="contact" maxlength="140" placeholder="Phone, email, or store contact"></label>
+                <label>Footer note<input name="footer_note" maxlength="140" placeholder="Made for better rest."></label>
+                <label>Price label<input name="price_label" maxlength="140" placeholder="MRP (inclusive of all taxes)"></label>
+                <label class="price-tag-color-field">Brand accent color<input name="accent_color" type="color" aria-label="Brand accent color"></label>
+            </div>
+            <fieldset class="price-tag-field-options">
+                <legend>Show on the price tag</legend>
+                <label><input name="show_sku" type="checkbox"> SKU / product code</label>
+                <label><input name="show_dimensions" type="checkbox"> Mattress dimensions and thickness</label>
+                <label><input name="show_type" type="checkbox"> Mattress type</label>
+                <label><input name="show_firmness" type="checkbox"> Feel / firmness</label>
+                <label><input name="show_warranty" type="checkbox"> Warranty</label>
+                <label><input name="show_manufacture_date" type="checkbox"> Manufacturing date</label>
+            </fieldset>
+            <div class="price-tag-settings-footer">
+                <p id="priceTagSettingsStatus" role="status" aria-live="polite"></p>
+                <div>
+                    <button type="button" class="price-tag-reset-button" id="resetPriceTagSettings">Reset defaults</button>
+                    <button type="submit" class="price-tag-save-button">Save price tag settings</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+<section class="card deployment-panel is-active" id="productManagement" data-deployment-panel="manage">
+    <div class="product-management-heading">
+        <div><h2>Manage products</h2><p>Update, publish, or remove mattresses in your catalogue.</p></div>
+        <button type="button" onclick="loadProducts()">Refresh</button>
+    </div>
+
+
+<div class="bulk-actions">
+    <label>
+        <input type="checkbox" id="selectAllProducts">
+        Select All
+    </label>
+
+    <button type="button" id="deleteSelectedProducts">
+        Delete Selected
+    </button>
+
+    <button type="button" id="publishSelectedProducts" disabled>
+        Publish Selected
+    </button>
+
+    <button type="button" id="draftSelectedProducts" disabled>
+        Make Selected Draft
+    </button>
+
+    <span id="selectedCount">0 selected</span>
+</div>
+
+
+    <div id="adminProductList">
+        Loading products...
+    </div>
+
+
+<!-- Edit Mattress Form -->
+<div id="editProductContainer" class="card" hidden>
+    <h2>Edit Mattress Product</h2>
+
+    <form id="editProductForm">
+        <input type="hidden" id="editProductId">
+
+        <fieldset class="admin-form-section">
+            <legend>Product basics</legend>
+        <label for="editName">Product Name</label>
+        <input type="text" id="editName" required>
+
+        <label for="editSku">SKU / Product code</label>
+        <input type="text" id="editSku" placeholder="Example: MK-FOAM-001" autocomplete="off" required>
+
+        <label for="editSize">Mattress Size</label>
+        <input type="text" id="editSize">
+
+        <label for="editThickness">Thickness</label>
+        <input type="text" id="editThickness">
+
+        <label for="editMattressType">Mattress Type</label>
+        <select id="editMattressType">
+            <option value="">Select type</option>
+            <option value="Full Foam">Full Foam</option>
+            <option value="Coir &amp; Foam">Coir &amp; Foam</option>
+            <option value="Latex">Latex</option>
+            <option value="Smart Grid">Smart Grid</option>
+        </select>
+
+        <label for="editSoftness">Softness Level</label>
+        <select id="editSoftness">
+            <option value="">Select softness</option>
+            <option value="Firm">Firm</option>
+            <option value="Medium">Medium</option>
+            <option value="Soft">Soft</option>
+            <option value="Extra Soft">Extra Soft</option>
+        </select>
+        </fieldset>
+
+        <fieldset class="admin-form-section">
+            <legend>Pricing and offers</legend>
+        <label for="editPrice">Wholesale Price (₹)</label>
+        <input type="number" id="editPrice" min="0" step="0.01" required>
+
+        <label for="editRetailPrice">Retail Price (₹)</label>
+        <input
+                type="number"
+                id="editRetailPrice"
+                min="0"
+                step="0.01"
+                required
+        >
+
+        <label for="editCompareAtPrice">Original Price / MRP (₹) <small>(optional)</small></label>
+        <input type="number" id="editCompareAtPrice" min="0" step="0.01">
+
+        <label for="editOfferNote">Offer Note <small>(optional)</small></label>
+        <input type="text" id="editOfferNote" placeholder="Example: Festive offer available">
+        </fieldset>
+
+        <fieldset class="admin-form-section">
+            <legend>Customer-facing details</legend>
+        <label for="editDescription">Description</label>
+        <textarea id="editDescription" rows="4"></textarea>
+
+        <label for="editSubtitle">Short Product Line</label>
+        <input type="text" id="editSubtitle" placeholder="A short benefit line">
+
+        <label for="editWarranty">Warranty</label>
+        <input type="text" id="editWarranty" placeholder="Example: 5 years">
+
+        <label for="editDeliveryInfo">Delivery Information</label>
+        <input type="text" id="editDeliveryInfo" placeholder="Example: Delivery in 3–7 business days">
+
+        <label for="editFeatureList">Detailed Features <small>(one per line)</small></label>
+        <textarea id="editFeatureList" rows="5"></textarea>
+        </fieldset>
+
+        <fieldset class="admin-form-section">
+            <legend>Available options</legend>
+        <label for="editAvailableSizes">Available Sizes <small>(one per line)</small></label>
+        <textarea id="editAvailableSizes" rows="3"></textarea>
+
+        <label for="editAvailableThicknesses">Available Thicknesses <small>(one per line)</small></label>
+        <textarea id="editAvailableThicknesses" rows="2"></textarea>
+
+        <label for="editAvailableColors">Available Colours <small>(one per line)</small></label>
+        <textarea id="editAvailableColors" rows="2"></textarea>
+        </fieldset>
+
+        <fieldset class="admin-form-section">
+            <legend>Photos and publication</legend>
+        <label for="editStatus">Publication Status</label>
+        <select id="editStatus">
+            <option value="0">Draft</option>
+            <option value="1">Published</option>
+        </select>
+
+        <label for="editImage">Replace Mattress Photo (optional)</label>
+        <input type="file" id="editImage" accept="image/*">
+
+        <label for="editGalleryImages">Add Gallery Photos (optional, select multiple)</label>
+        <input type="file" id="editGalleryImages" accept="image/*" multiple>
+        <p id="currentGalleryNames" class="gallery-admin-note"></p>
+        <label class="edit-gallery-clear"><input type="checkbox" id="clearGallery"> Remove current gallery photos</label>
+
+        <div class="edit-image-preview">
+            <p>Current Mattress Photo</p>
+            <img id="editImagePreview" src="" alt="Current mattress photo" hidden>
+        </div>
+        </fieldset>
+
+
+        <div class="edit-form-actions">
+            <button type="submit">Save Changes</button>
+            <button type="button" id="cancelEdit">Cancel</button>
+        </div>
+
+        <p id="editMessage" role="status"></p>
+    </form>
+</div>
+
+</section>
+<section class="card deployment-panel" id="reviewManagement" data-deployment-panel="reviews" hidden>
+    <div class="admin-review-heading">
+        <div>
+            <h2>Customer Reviews</h2>
+            <p>Review feedback and choose what appears on the product pages.</p>
+        </div>
+        <button type="button" onclick="loadReviews()">Refresh Reviews</button>
+    </div>
+    <div class="admin-review-tools">
+        <label><input type="checkbox" id="selectAllReviews"> Select all reviews</label>
+        <label class="admin-review-filter-label" for="reviewProductFilter">Mattress
+            <select id="reviewProductFilter" aria-label="Filter reviews by mattress">
+                <option value="all">All mattresses</option>
+            </select>
+        </label>
+        <button type="button" id="deleteSelectedReviews" disabled>Delete selected</button>
+        <span id="selectedReviewCount">0 selected</span>
+    </div>
+    <div id="adminReviewList" class="admin-review-list" aria-live="polite">
+        Loading customer reviews...
+    </div>
+</section>
+</section>
+
+<section id="accountingManagement" class="admin-view product-deployment-view">
+    <div class="product-deployment-tabs accounting-tabs" role="tablist" aria-label="Accounting departments">
+        <button type="button" role="tab" aria-selected="true" class="is-active" data-accounting-panel="inventory">Inventory</button>
+        <button type="button" role="tab" aria-selected="false" data-accounting-panel="history">Stock history</button>
+    </div>
+
+    <section class="card accounting-panel is-active" data-accounting-section="inventory">
+        <div class="product-management-heading">
+            <div>
+                <h2>Inventory</h2>
+                <p>Track on-hand stock by SKU / Product code and size.</p>
+            </div>
+            <button type="button" id="refreshInventory">Refresh</button>
+        </div>
+        <div id="inventoryNotice" class="inventory-notice" hidden></div>
+        <div id="adminInventoryList" class="inventory-list" aria-live="polite">Loading inventory...</div>
+    </section>
+
+    <section class="card accounting-panel" data-accounting-section="history" hidden>
+        <div class="product-management-heading">
+            <div>
+                <h2>Stock history</h2>
+                <p>Recent changes to inventory quantities, grouped by SKU and size.</p>
+            </div>
+            <button type="button" id="refreshStockHistory">Refresh</button>
+        </div>
+        <div id="adminStockHistory" class="stock-history-list" aria-live="polite">Open this tab to load stock history.</div>
+    </section>
+</section>
+
+<section class="card admin-view" id="aboutManagement">
+    <div class="admin-about-heading">
+        <div class="admin-about-preview-links">
+            <a class="admin-about-preview-link" href="/about.html" target="_blank" rel="noopener">Preview About Us ↗</a>
+            <a class="admin-about-preview-link" href="/mattress.html" target="_blank" rel="noopener">Preview Mattress Page ↗</a>
+            <a class="admin-about-preview-link" href="/login" target="_blank" rel="noopener">Preview Login ↗</a>
+        </div>
+    </div>
+    <div class="product-deployment-tabs customize-tabs" role="tablist" aria-label="Customize website sections">
+        <button type="button" role="tab" aria-selected="true" class="is-active" data-customize-tab="about">About Us</button>
+        <button type="button" role="tab" aria-selected="false" data-customize-tab="mattress">Mattress page message</button>
+        <button type="button" role="tab" aria-selected="false" data-customize-tab="login">Login page</button>
+    </div>
+    <div class="customize-panel is-active" data-customize-panel="about" role="tabpanel">
+        <div id="aboutEditorList" class="admin-about-editors" aria-live="polite">
+            <p>Choose Customize from the sidebar to load About Us sections.</p>
+        </div>
+    </div>
+    <div class="customize-panel" data-customize-panel="mattress" role="tabpanel" hidden>
+        <div id="mattressBannerEditor" class="admin-about-editors" aria-live="polite"></div>
+    </div>
+    <div class="customize-panel" data-customize-panel="login" role="tabpanel" hidden>
+        <div id="loginBrandingEditor" class="admin-about-editors" aria-live="polite"></div>
+    </div>
+    </section>
+
+      </div>
+
+</div>
+
+<script>
+    const form = document.getElementById("productForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("/api/products", {
+            method: "POST",
+            body: formData
+    })
+    .then(async response => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not save product.");
+        alert(data.message || "Product saved successfully.");
+        form.reset();
+        document.querySelector('[data-product-panel="manage"]').click();
+    })
+    .catch(error => alert(error.message || "Could not connect to the server."));
+    });
+
+function updateSelectedCount() {
+    const selected = [...document.querySelectorAll(".product-select:checked")];
+
+    document.getElementById("selectedCount").textContent =
+        `${selected.length} selected`;
+    document.getElementById("publishSelectedProducts").disabled = selected.length === 0;
+    document.getElementById("draftSelectedProducts").disabled = selected.length === 0;
+}
+
+let productsById = new Map();
+
+document.getElementById("selectAllProducts")
+    .addEventListener("change", function () {
+        document.querySelectorAll(".product-select")
+            .forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+
+        updateSelectedCount();
+    }
+);
+
+
+document.getElementById("deleteSelectedProducts")
+    .addEventListener("click", async function () {
+        const selected = [
+            ...document.querySelectorAll(".product-select:checked")
+        ].map(checkbox => Number(checkbox.value));
+
+        if (selected.length === 0) {
+            alert("Please select at least one product.");
+            return;
+        }
+
+        if (!confirm(`Delete ${selected.length} selected product(s)?`)) {
+            return;
+        }
+
+        const response = await fetch("/api/admin/products/bulk-delete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids: selected })
+        });
+
+        const data = await response.json();
+        alert(data.message || data.error);
+        if (response.ok) loadProducts();
+    });
+
+async function setSelectedProductsPublication(isPublished, button) {
+        const selected = [...document.querySelectorAll(".product-select:checked")];
+        if (!selected.length) return;
+
+        const selectedProducts = selected
+            .map(checkbox => productsById.get(Number(checkbox.value)))
+            .filter(Boolean);
+        const productsToUpdate = selectedProducts.filter(
+            product => Number(product.is_published) !== isPublished
+        );
+        if (!productsToUpdate.length) {
+            alert(isPublished ? "All selected products are already published." : "All selected products are already drafts.");
+            return;
+        }
+
+        const publicationButtons = [
+            document.getElementById("publishSelectedProducts"),
+            document.getElementById("draftSelectedProducts")
+        ];
+        publicationButtons.forEach(actionButton => actionButton.disabled = true);
+        button.textContent = isPublished ? "Publishing…" : "Making Drafts…";
+
+        try {
+            for (const product of productsToUpdate) {
+                const response = await fetch(`/api/admin/products/${product.id}/publish`, {
+                    method: "POST",
+                    headers: { "Accept": "application/json" }
+                });
+                const responseText = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch {
+                    throw new Error("The server did not return a valid response. Refresh the page and try again.");
+                }
+                if (!response.ok) throw new Error(data.error || "Could not update the selected products.");
+                if (Number(data.is_published) !== isPublished) {
+                    throw new Error(`Could not set ${product.name} to the requested status.`);
+                }
+            }
+
+            alert(`${productsToUpdate.length} product(s) ${isPublished ? "published" : "moved to draft"} successfully.`);
+            loadProducts();
+        } catch (error) {
+            alert(error.message || "Could not connect to the server.");
+            loadProducts();
+        } finally {
+            document.getElementById("publishSelectedProducts").textContent = "Publish Selected";
+            document.getElementById("draftSelectedProducts").textContent = "Make Selected Draft";
+            publicationButtons.forEach(actionButton => actionButton.disabled = false);
+            updateSelectedCount();
+        }
+}
+
+document.getElementById("publishSelectedProducts")
+    .addEventListener("click", function () {
+        setSelectedProductsPublication(1, this);
+    });
+
+document.getElementById("draftSelectedProducts")
+    .addEventListener("click", function () {
+        setSelectedProductsPublication(0, this);
+    });
+
+
+
+function loadProducts() {
+    const productList = document.getElementById("adminProductList");
+
+    productList.textContent = "Loading products...";
+
+    fetch("/api/admin/products")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not load products");
+            }
+            return response.json();
+        })
+        .then(products => {
+            productList.innerHTML = "";
+            productsById = new Map(products.map(product => [Number(product.id), product]));
+
+            if (products.length === 0) {
+                productList.textContent = "No products added yet.";
+                updateSelectedCount();
+                return;
+            }
+
+            products.forEach(product => {
+                const item = document.createElement("div");
+                item.className = "product-card admin-product-row";
+
+                const selectBox = document.createElement("input");
+                selectBox.type = "checkbox";
+                selectBox.className = "product-select";
+                selectBox.value = product.id;
+                selectBox.addEventListener("change", updateSelectedCount);
+                item.appendChild(selectBox);
+
+                if (product.image_filename) {
+                    const image = document.createElement("img");
+                    image.src = `/uploads/${encodeURIComponent(product.image_filename)}`;
+                    image.alt = product.name || "Mattress";
+                    image.className = "admin-product-thumbnail";
+                    image.loading = "lazy";
+                    item.appendChild(image);
+                } else {
+                    const imagePlaceholder = document.createElement("div");
+                    imagePlaceholder.className = "admin-product-thumbnail is-empty";
+                    item.appendChild(imagePlaceholder);
+                }
+
+                const details = document.createElement("div");
+                details.className = "admin-product-details";
+                const name = document.createElement("h3");
+                name.textContent = product.name;
+                details.appendChild(name);
+                const status = document.createElement("span");
+                status.className = `admin-product-status${Number(product.is_published) === 1 ? " is-published" : " is-draft"}`;
+                status.textContent = Number(product.is_published) === 1 ? "Published" : "Draft";
+                details.appendChild(status);
+                const summary = document.createElement("p");
+                summary.textContent = [product.size, product.thickness, product.mattress_type, product.softness]
+                    .filter(Boolean).join(" · ") || "Product details not added";
+                details.appendChild(summary);
+                if (product.sku) {
+                    const sku = document.createElement("p");
+                    sku.className = "admin-product-sku";
+                    sku.textContent = `SKU / Product code: ${product.sku}`;
+                    details.appendChild(sku);
+                }
+                const price = document.createElement("p");
+                price.className = "admin-product-price";
+                price.textContent = `Wholesale ₹${Number(product.wholesale_price || 0).toLocaleString("en-IN")}`;
+                details.appendChild(price);
+                item.appendChild(details);
+                const actions = document.createElement("div");
+                actions.className = "admin-product-actions";
+
+
+
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Product";
+deleteButton.type = "button";
+
+deleteButton.addEventListener("click", async () => {
+    const confirmed = confirm(
+        `Are you sure you want to delete "${product.name}"?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(
+            `/api/admin/products/${product.id}`,
+            { method: "DELETE" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.error || "Could not delete product.");
+            return;
+        }
+
+        alert(data.message);
+        loadProducts();
+    } catch (error) {
+        alert("Could not connect to the server.");
+        console.error(error);
+    }
+});
+
+actions.appendChild(deleteButton);
+
+
+const editButton = document.createElement("button");
+editButton.textContent = "Edit Product";
+editButton.type = "button";
+
+editButton.addEventListener("click", () => {
+    document.getElementById("editProductId").value = product.id;
+    document.getElementById("editName").value = product.name || "";
+    document.getElementById("editSku").value = product.sku || "";
+    document.getElementById("editSize").value = product.size || "";
+    document.getElementById("editThickness").value = product.thickness || "";
+    document.getElementById("editMattressType").value = product.mattress_type || "";
+    document.getElementById("editSoftness").value = product.softness || "";
+    document.getElementById("editPrice").value = product.wholesale_price ?? 0;
+    document.getElementById("editRetailPrice").value = product.retail_price ?? 0;
+    document.getElementById("editDescription").value = product.description || "";
+    document.getElementById("editSubtitle").value = product.subtitle || "";
+    document.getElementById("editWarranty").value = product.warranty || "";
+    document.getElementById("editDeliveryInfo").value = product.delivery_info || "";
+    document.getElementById("editFeatureList").value = product.feature_list || "";
+    document.getElementById("editAvailableSizes").value = product.available_sizes || "";
+    document.getElementById("editAvailableThicknesses").value = product.available_thicknesses || "";
+    document.getElementById("editAvailableColors").value = product.available_colors || "";
+    document.getElementById("editOfferNote").value = product.offer_note || "";
+    document.getElementById("editCompareAtPrice").value = product.compare_at_price ?? 0;
+    document.getElementById("editStatus").value =
+        Number(product.is_published) === 1 ? "1" : "0";
+
+    document.getElementById("editImage").value = "";
+    document.getElementById("editGalleryImages").value = "";
+    document.getElementById("clearGallery").checked = false;
+    let currentGallery = [];
+    try {
+        currentGallery = Array.isArray(product.gallery_images)
+            ? product.gallery_images
+            : JSON.parse(product.gallery_images || "[]");
+    } catch (_) { currentGallery = []; }
+    document.getElementById("currentGalleryNames").textContent = currentGallery.length
+        ? `Current gallery: ${currentGallery.length} additional photo(s). Select “Remove current gallery photos” to clear them.`
+        : "No additional gallery photos uploaded.";
+
+    const imagePreview = document.getElementById("editImagePreview");
+
+    if (product.image_filename) {
+        imagePreview.src = `/uploads/${encodeURIComponent(product.image_filename)}`;
+        imagePreview.hidden = false;
+    } else {
+        imagePreview.src = "";
+        imagePreview.hidden = true;
+    }
+
+    document.getElementById("editMessage").textContent = "";
+
+    const editForm = document.getElementById("editProductContainer");
+    editForm.hidden = false;
+    editForm.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+actions.appendChild(editButton);
+
+
+const publishButton = document.createElement("button");
+publishButton.type = "button";
+publishButton.textContent =
+    Number(product.is_published) === 1 ? "Unpublish" : "Publish";
+
+publishButton.addEventListener("click", async () => {
+    const currentlyPublished = Number(product.is_published) === 1;
+
+    const confirmed = confirm(
+        currentlyPublished
+            ? `Unpublish "${product.name}" from the public catalogue?`
+            : `Publish "${product.name}" to the public catalogue?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(
+            `/api/admin/products/${product.id}/publish`,
+            { method: "POST" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.error || "Could not update publication status.");
+            return;
+        }
+
+        alert(data.message);
+        loadProducts();
+    } catch (error) {
+        alert("Could not connect to the server.");
+        console.error(error);
+    }
+});
+
+actions.appendChild(publishButton);
+
+
+
+                item.appendChild(actions);
+                productList.appendChild(item);
+
+            });
+            updateSelectedCount();
+        })
+        .catch(error => {
+            productList.textContent = "Error loading products. Please try again.";
+            console.error(error);
+        });
+}
+
+document.getElementById("editProductForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const productId = document.getElementById("editProductId").value;
+    const imageFile = document.getElementById("editImage").files[0];
+    const message = document.getElementById("editMessage");
+
+    const formData = new FormData();
+    formData.append("name", document.getElementById("editName").value.trim());
+    formData.append("sku", document.getElementById("editSku").value.trim());
+    formData.append("size", document.getElementById("editSize").value.trim());
+    formData.append("thickness", document.getElementById("editThickness").value.trim());
+    formData.append("mattress_type", document.getElementById("editMattressType").value);
+    formData.append("softness", document.getElementById("editSoftness").value);
+    formData.append("wholesale_price", document.getElementById("editPrice").value);
+    formData.append("retail_price", document.getElementById("editRetailPrice").value);
+    formData.append("compare_at_price", document.getElementById("editCompareAtPrice").value || "0");
+    formData.append("offer_note", document.getElementById("editOfferNote").value.trim());
+    formData.append("description", document.getElementById("editDescription").value);
+    formData.append("subtitle", document.getElementById("editSubtitle").value.trim());
+    formData.append("warranty", document.getElementById("editWarranty").value.trim());
+    formData.append("delivery_info", document.getElementById("editDeliveryInfo").value.trim());
+    formData.append("feature_list", document.getElementById("editFeatureList").value.trim());
+    formData.append("available_sizes", document.getElementById("editAvailableSizes").value.trim());
+    formData.append("available_thicknesses", document.getElementById("editAvailableThicknesses").value.trim());
+    formData.append("available_colors", document.getElementById("editAvailableColors").value.trim());
+    formData.append("is_published", document.getElementById("editStatus").value);
+
+    if (imageFile) {
+        formData.append("image", imageFile);
+    }
+    for (const galleryImage of document.getElementById("editGalleryImages").files) {
+        formData.append("gallery_images", galleryImage);
+    }
+    formData.append("clear_gallery", document.getElementById("clearGallery").checked ? "1" : "0");
+
+    message.textContent = "Saving changes...";
+
+    try {
+        const response = await fetch(`/api/admin/products/${productId}`, {
+            method: "PUT",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not update product.");
+        }
+
+        message.textContent = data.message;
+        document.getElementById("editProductContainer").hidden = true;
+        document.getElementById("editProductForm").reset();
+
+        loadProducts();
+    } catch (error) {
+        message.textContent = error.message;
+        console.error(error);
+    }
+});
+
+
+const editImageInput = document.getElementById("editImage");
+
+editImageInput.addEventListener("change", function () {
+    const imagePreview = document.getElementById("editImagePreview");
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        imagePreview.src = event.target.result;
+        imagePreview.hidden = false;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+
+document.getElementById("cancelEdit").addEventListener("click", function() {
+    document.getElementById("editProductContainer").hidden = true;
+    document.getElementById("editProductForm").reset();
+    document.getElementById("editMessage").textContent = "";
+});
+
+loadProducts();
+loadEnquiries();
+
+// LOAD B2B ENQUIRIES
+
+function loadEnquiries() {
+
+    const enquiryList = document.getElementById("adminEnquiryList");
+
+    enquiryList.textContent = "Loading enquiries...";
+
+    fetch("/api/admin/enquiries")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not load enquiries");
+            }
+
+            return response.json();
+        })
+        .then(enquiries => {
+
+            enquiryList.innerHTML = "";
+
+            if (enquiries.length === 0) {
+                enquiryList.textContent = "No enquiries received yet.";
+                return;
+            }
+
+            enquiries.forEach(enquiry => {
+
+                const card = document.createElement("div");
+                card.className = "product-card";
+
+                const business = document.createElement("h3");
+                business.textContent = enquiry.business;
+                card.appendChild(business);
+
+                const contact = document.createElement("p");
+                contact.textContent = "Contact: " + enquiry.name;
+                card.appendChild(contact);
+
+                const phone = document.createElement("p");
+                phone.textContent = "Phone: " + enquiry.phone;
+                card.appendChild(phone);
+
+                const email = document.createElement("p");
+                email.textContent = "Email: " + (enquiry.email || "Not provided");
+                card.appendChild(email);
+
+                const quantity = document.createElement("p");
+                quantity.textContent = "Quantity: " + (enquiry.quantity || "Not specified");
+                card.appendChild(quantity);
+
+                const message = document.createElement("p");
+                message.textContent = "Requirements: " + enquiry.message;
+                card.appendChild(message);
+
+                const date = document.createElement("p");
+                date.textContent = "Submitted: " + enquiry.created_at;
+                card.appendChild(date);
+
+                enquiryList.appendChild(card);
+
+            });
+
+        })
+        .catch(error => {
+            enquiryList.textContent = "Error loading enquiries.";
+            console.error(error);
+        });
+}
+
+let cachedAdminReviews = [];
+
+function renderAdminReviews() {
+    const reviewList = document.getElementById("adminReviewList");
+    const productFilter = document.getElementById("reviewProductFilter").value;
+    const reviews = productFilter === "all"
+        ? cachedAdminReviews
+        : cachedAdminReviews.filter(review => String(review.product_id) === productFilter);
+    reviewList.replaceChildren();
+    if (!reviews.length) {
+        reviewList.textContent = cachedAdminReviews.length
+            ? "No reviews have been submitted for this mattress yet."
+            : "No customer reviews have been submitted yet.";
+        updateReviewSelection();
+        return;
+    }
+
+    reviews.forEach(review => {
+            const card = document.createElement("article");
+            card.className = "admin-review-card";
+            const select = document.createElement("input");
+            select.type = "checkbox";
+            select.className = "admin-review-select";
+            select.value = String(review.id);
+            select.setAttribute("aria-label", `Select review by ${review.customer_name}`);
+            select.addEventListener("change", updateReviewSelection);
+            const heading = document.createElement("div");
+            heading.className = "admin-review-card-heading";
+            const title = document.createElement("h3");
+            title.textContent = review.product_name || "Mattress review";
+            const status = document.createElement("span");
+            status.className = `admin-review-status${review.is_published ? " is-published" : " is-draft"}`;
+            status.textContent = review.is_published ? "Published" : "Draft · awaiting approval";
+            heading.append(select, title, status);
+
+            const reviewer = document.createElement("p");
+            reviewer.className = "admin-review-byline";
+            reviewer.textContent = `${review.customer_name} · ${review.rating}/5 stars · ${review.created_at || "Date unavailable"}`;
+            const body = document.createElement("p");
+            body.className = "admin-review-copy";
+            body.textContent = review.review_text;
+
+            const actions = document.createElement("div");
+            actions.className = "admin-review-actions";
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = review.is_published ? "review-unpublish-button" : "review-publish-button";
+            toggle.textContent = review.is_published ? "Unpublish review" : "Approve & publish";
+            toggle.addEventListener("click", async () => {
+                toggle.disabled = true;
+                try {
+                    const update = await fetch(`/api/admin/reviews/${review.id}/publication`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ is_published: review.is_published ? 0 : 1 })
+                    });
+                    const result = await update.json();
+                    if (!update.ok) throw new Error(result.error || "Could not update review.");
+                    await loadReviews();
+                } catch (error) {
+                    window.alert(error.message || "Could not update review.");
+                    toggle.disabled = false;
+                }
+            });
+            actions.appendChild(toggle);
+            card.append(heading, reviewer, body, actions);
+            reviewList.appendChild(card);
+    });
+    updateReviewSelection();
+}
+
+function updateReviewProductFilter(reviews) {
+    const filter = document.getElementById("reviewProductFilter");
+    const selectedValue = filter.value;
+    const products = new Map();
+    reviews.forEach(review => {
+        products.set(String(review.product_id), review.product_name || "Mattress review");
+    });
+    filter.replaceChildren(new Option("All mattresses", "all"));
+    [...products.entries()]
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .forEach(([id, name]) => filter.add(new Option(name, id)));
+    filter.value = products.has(selectedValue) ? selectedValue : "all";
+}
+
+document.getElementById("reviewProductFilter").addEventListener("change", () => {
+    document.getElementById("selectAllReviews").checked = false;
+    renderAdminReviews();
+});
+
+async function loadReviews() {
+    const reviewList = document.getElementById("adminReviewList");
+    reviewList.textContent = "Loading customer reviews...";
+    try {
+        const response = await fetch("/api/admin/reviews");
+        const reviews = await response.json();
+        if (!response.ok) throw new Error(reviews.error || "Could not load reviews.");
+        cachedAdminReviews = reviews;
+        updateReviewProductFilter(reviews);
+        renderAdminReviews();
+    } catch (error) {
+        reviewList.textContent = error.message || "Could not load customer reviews.";
+    }
+}
+
+function updateReviewSelection() {
+    const boxes = [...document.querySelectorAll(".admin-review-select")];
+    const selected = boxes.filter(box => box.checked);
+    const selectAll = document.getElementById("selectAllReviews");
+    const deleteButton = document.getElementById("deleteSelectedReviews");
+    const count = document.getElementById("selectedReviewCount");
+    selectAll.checked = boxes.length > 0 && selected.length === boxes.length;
+    selectAll.indeterminate = selected.length > 0 && selected.length < boxes.length;
+    deleteButton.disabled = selected.length === 0;
+    count.textContent = `${selected.length} selected`;
+}
+
+document.getElementById("selectAllReviews").addEventListener("change", function () {
+    document.querySelectorAll(".admin-review-select").forEach(box => {
+        box.checked = this.checked;
+    });
+    updateReviewSelection();
+});
+
+document.getElementById("deleteSelectedReviews").addEventListener("click", async function () {
+    const reviewIds = [...document.querySelectorAll(".admin-review-select:checked")]
+        .map(box => Number(box.value));
+    if (!reviewIds.length) return;
+    const confirmed = window.confirm(`Delete ${reviewIds.length} selected review${reviewIds.length === 1 ? "" : "s"}? This cannot be undone.`);
+    if (!confirmed) return;
+
+    this.disabled = true;
+    try {
+        const response = await fetch("/api/admin/reviews/bulk-delete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ review_ids: reviewIds })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not delete reviews.");
+        document.getElementById("selectAllReviews").checked = false;
+        await loadReviews();
+    } catch (error) {
+        window.alert(error.message || "Could not delete selected reviews.");
+        updateReviewSelection();
+    }
+});
+
+
+async function loadInventory() {
+    const list = document.getElementById("adminInventoryList");
+    const notice = document.getElementById("inventoryNotice");
+    list.textContent = "Loading inventory...";
+    notice.hidden = true;
+    try {
+        const response = await fetch("/api/admin/inventory");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load inventory.");
+
+        list.replaceChildren();
+        if (data.unassigned_products.length) {
+            notice.textContent = `${data.unassigned_products.length} product${data.unassigned_products.length === 1 ? " has" : "s have"} no SKU / Product code and cannot be tracked yet. Add a SKU in Product Deploy & Manage.`;
+            notice.hidden = false;
+        }
+        if (!data.products.length) {
+            list.textContent = data.unassigned_products.length
+                ? "Add a SKU / Product code to a product to start tracking inventory."
+                : "No products are available for inventory yet.";
+            return;
+        }
+
+        data.products.forEach(product => {
+            const card = document.createElement("section");
+            card.className = "inventory-sku-card";
+            const heading = document.createElement("div");
+            heading.className = "inventory-sku-heading";
+            const sku = document.createElement("h3");
+            sku.textContent = product.sku;
+            const names = document.createElement("p");
+            names.textContent = product.names.join(" · ");
+            heading.append(sku, names);
+            card.appendChild(heading);
+
+            product.sizes.forEach(sizeItem => {
+                const row = document.createElement("div");
+                row.className = "inventory-size-row";
+                const size = document.createElement("strong");
+                size.textContent = sizeItem.size;
+                const quantityLabel = document.createElement("label");
+                quantityLabel.textContent = "In stock";
+                const quantity = document.createElement("input");
+                quantity.type = "number";
+                quantity.min = "0";
+                quantity.step = "1";
+                quantity.required = true;
+                quantity.value = sizeItem.quantity;
+                quantity.setAttribute("aria-label", `Stock quantity for ${product.sku}, ${sizeItem.size}`);
+                quantityLabel.appendChild(quantity);
+                const saveButton = document.createElement("button");
+                saveButton.type = "button";
+                saveButton.textContent = "Save";
+                const status = document.createElement("span");
+                status.className = "inventory-save-status";
+                saveButton.addEventListener("click", async () => {
+                    if (!quantity.reportValidity()) return;
+                    saveButton.disabled = true;
+                    status.textContent = "Saving...";
+                    try {
+                        const update = await fetch("/api/admin/inventory/stock", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                sku: product.sku,
+                                size: sizeItem.size,
+                                quantity: quantity.value
+                            })
+                        });
+                        const result = await update.json();
+                        if (!update.ok) throw new Error(result.error || "Could not save stock.");
+                        status.textContent = "Saved";
+                    } catch (error) {
+                        status.textContent = error.message || "Could not save stock.";
+                    } finally {
+                        saveButton.disabled = false;
+                    }
+                });
+                row.append(size, quantityLabel, saveButton, status);
+                card.appendChild(row);
+            });
+            list.appendChild(card);
+        });
+    } catch (error) {
+        list.textContent = error.message || "Could not load inventory.";
+    }
+}
+
+async function loadStockHistory() {
+    const list = document.getElementById("adminStockHistory");
+    list.textContent = "Loading stock history...";
+    try {
+        const response = await fetch("/api/admin/inventory/history");
+        const history = await response.json();
+        if (!response.ok) throw new Error(history.error || "Could not load stock history.");
+        list.replaceChildren();
+        if (!history.length) {
+            list.textContent = "No stock changes recorded yet.";
+            return;
+        }
+        history.forEach(change => {
+            const row = document.createElement("div");
+            row.className = "stock-history-row";
+            const item = document.createElement("div");
+            const code = document.createElement("strong");
+            code.textContent = change.sku;
+            const size = document.createElement("span");
+            size.textContent = change.size;
+            item.append(code, size);
+            const values = document.createElement("strong");
+            values.textContent = `${change.previous_quantity} → ${change.new_quantity}`;
+            const date = document.createElement("time");
+            date.textContent = change.changed_at || "";
+            row.append(item, values, date);
+            list.appendChild(row);
+        });
+    } catch (error) {
+        list.textContent = error.message || "Could not load stock history.";
+    }
+}
+
+document.getElementById("refreshInventory").addEventListener("click", loadInventory);
+document.getElementById("refreshStockHistory").addEventListener("click", loadStockHistory);
+document.querySelectorAll("[data-accounting-panel]").forEach(tab => {
+    tab.addEventListener("click", () => {
+        const selectedPanel = tab.dataset.accountingPanel;
+        document.querySelectorAll("[data-accounting-panel]").forEach(item => {
+            const active = item === tab;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-accounting-section]").forEach(panel => {
+            const active = panel.dataset.accountingSection === selectedPanel;
+            panel.hidden = !active;
+            panel.classList.toggle("is-active", active);
+        });
+        if (selectedPanel === "inventory") loadInventory();
+        if (selectedPanel === "history") loadStockHistory();
+    });
+});
+
+// ADMIN SIDEBAR VIEW SWITCHING
+
+const adminLinks = document.querySelectorAll(
+    ".admin-navigation a[data-view]"
+);
+
+const adminViews = document.querySelectorAll(".admin-view");
+
+document.querySelectorAll("[data-product-panel]").forEach(tab => {
+    tab.addEventListener("click", () => {
+        const selectedPanel = tab.dataset.productPanel;
+        document.querySelectorAll("[data-product-panel]").forEach(item => {
+            const active = item === tab;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-deployment-panel]").forEach(panel => {
+            const active = panel.dataset.deploymentPanel === selectedPanel;
+            panel.classList.toggle("is-active", active);
+            panel.hidden = !active;
+        });
+        if (selectedPanel === "manage") loadProducts();
+        if (selectedPanel === "priceTags") loadProducts();
+        if (selectedPanel === "reviews") loadReviews();
+    });
+});
+
+adminLinks.forEach(link => {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const targetId = this.dataset.view;
+        const targetView = document.getElementById(targetId);
+
+        if (!targetView) return;
+
+        const sectionTitles = {
+            dashboardView: ["Dashboard", "Review and respond to wholesale enquiries."],
+            productDeployment: ["Product Deploy & Manage", "Add and manage mattresses, and review customer feedback."],
+            accountingManagement: ["Accounting", "Track inventory by SKU / Product code and size."],
+            aboutManagement: ["Customize", "Update the About Us content, mattress page message, and login page welcome."]
+        };
+        if (sectionTitles[targetId]) {
+            document.querySelector(".admin-topbar h1").textContent = sectionTitles[targetId][0];
+            document.querySelector(".admin-topbar p").textContent = sectionTitles[targetId][1];
+        }
+
+        // Hide all views
+        adminViews.forEach(view => {
+            view.classList.remove("is-active");
+        });
+
+        // Remove active state from all links
+        adminLinks.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        // Show selected view
+        targetView.classList.add("is-active");
+        this.classList.add("active");
+
+        // Load data when opening the relevant section
+        if (targetId === "productDeployment") {
+            loadProducts();
+        }
+
+        if (targetId === "dashboardView") {
+            loadEnquiries();
+        }
+
+        if (targetId === "aboutManagement") {
+            loadAboutContent();
+        }
+
+        if (targetId === "accountingManagement") {
+            loadInventory();
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+});
+
+const sidebar = document.querySelector(".admin-sidebar");
+const collapseToggle = document.querySelector(".sidebar-collapse-toggle");
+const sidebarCollapsedKey = "mrking-admin-sidebar-collapsed";
+
+function setSidebarCollapsed(collapsed, save = true) {
+    sidebar.classList.toggle("is-collapsed", collapsed);
+    collapseToggle.setAttribute("aria-expanded", String(!collapsed));
+    collapseToggle.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    collapseToggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    if (collapsed) {
+        document.documentElement.style.setProperty("--admin-sidebar-width", "84px");
+    } else {
+        document.documentElement.style.setProperty("--admin-sidebar-width", "270px");
+    }
+    if (save) {
+        try { localStorage.setItem(sidebarCollapsedKey, String(collapsed)); } catch (_) { }
+    }
+}
+
+try {
+    if (localStorage.getItem(sidebarCollapsedKey) === "true") setSidebarCollapsed(true, false);
+} catch (_) { }
+
+collapseToggle.addEventListener("click", () => {
+    setSidebarCollapsed(!sidebar.classList.contains("is-collapsed"));
+});
+
+</script>
+<script src="/Js/admin-about.js"></script>
+<script src="/Js/product-tags.js"></script>
+
+
+</body>
+
+</html>
